@@ -100,6 +100,10 @@ Switch the Android Version (![androidversion.png](https://github.com/staden/Farm
 
 Source code can be tested on an Android device or a virtual device. How to conduct testing is up to you.
 
+###3.0 Testing app "as-is"###
+
+To test the app directly, copy `app/build/apk/app-debug.apk` onto an Android device. On the device, find `app-debug.apk` in a file browser and open it with something like a "package installer". Make sure "Unknown software sources" is enabled in the device settings.
+
 ###3.1 Building from source & deploying to an Android device###
 
 Android Studio uses Gradle to package the project source code into an installable `.apk`. To do this go to Build>Make Project or press Ctrl+F9. Turning on the gradle console or event log by hovering over the square icon in the bottom left of the window should output the result of the build attempt. If successful, `app/build/outputs/apk/app-debug.apk` will be overwritten and can be copied to and installed on an Android device.
