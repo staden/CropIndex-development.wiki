@@ -10,6 +10,7 @@
 > [2.3 Editing Source](https://github.com/staden/CropIndex-development/wiki/CropIndex-development-Wiki#23-editing-source)  
 
 [3. Building](https://github.com/staden/CropIndex-development/wiki/CropIndex-development-Wiki#3-building)  
+> [3.0 Testing the app "as-is"](https://github.com/staden/CropIndex-development/wiki#30-testing-app-as-is)  
 > [3.1 Building from source & deploying to an Android device](https://github.com/staden/CropIndex-development/wiki/CropIndex-development-Wiki#31-building-from-source--deploying-to-an-android-device)  
 > [3.2 Building from source & debugging with Android Studio](https://github.com/staden/CropIndex-development/wiki/CropIndex-development-Wiki#32-building-from-source--debugging-with-android-studio)  
 
