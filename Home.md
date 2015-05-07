@@ -4,7 +4,7 @@ This page will contain the documentation for [MTRI](http://mtri.org/)/[IRI](http
 
 #1. Installing Packages#
 
-The project is currently stored on Github and uses the Android Studio 1.1.0 IDE. This section will cover their installation.
+The project is currently stored on Github and uses the Android Studio 1.2.0 IDE. This section will cover their installation.
 
 ###1.1 Installing Android Studio###
 
@@ -188,7 +188,9 @@ Here there are two TextView objects that update when data is entered into the di
 
 ###4.1.7 `fragment6_layout.xml`  
 
-This fragment is currently empty, and is meant to hold guidelines for the form's criteria. Since it is not meant to display information and not receive data, all the necessary layout objects can be created here in `fragment6_layout.xml`.  
+This fragment is currently empty (as of May 6), and is meant to hold guidelines for the form's criteria. Since it is only meant to display information and not receive data, all the necessary layout objects can be created here in `fragment6_layout.xml`.  
+
+To add objects to and customize this section or other layouts, [http://developer.android.com/guide/topics/ui/declaring-layout.html](http://developer.android.com/guide/topics/ui/declaring-layout.html) is a good reference.
 
 ###4.1.8 `fragment7_layout.xml`  
 
@@ -259,4 +261,37 @@ This class holds the "global" variables that the app is designed to collect, and
 
 ###4.2.11 `NavigationDrawerFragment.java`  
 
-Implements the Navigation Drawer functionality.
+Implements the Navigation Drawer functionality.  
+
+##4.3 Basic Data Workflow
+
+The data this app is designed to collect is as follows:  
+
+`owner (FarmID), year, month, day, latitude, longitude, temperature, rainfall, primarycrop (crop1), c1_excellent, c1_good, c1_fair, c1_poor, c1_vpoor, humus (soil organic content), sm_surplus, sm_adequate, sm_short, sm_vshort, images, notes`
+
+Each value is stored as a primitive data type (String, Integer, or double) in `MainActivity.java` and updated by users interacting with `fragment*.java`. The specific Java file that updates each variable are listed in [Section 4.2](https://github.com/staden/CropIndex-development/wiki#42-Java-Classes).  
+
+#5. Usage  
+
+###5.1 Data Entry
+
+The app is initialized and ready to receive data upon installation. To enter data, go through the navigation drawer and fill any fields. Once filled, submit a record by selecting SUBMIT at any time. Ensure the previewed data is all correct and choose a submission method.  
+
+To start a new form, choose RESET FORM in fragment 0 (titled 'Overview').  
+
+###5.1 Outputs
+
+Outputs are formatted as CSVs with the above list as the header and each new farm record on a new line with all the values separated by commas.  
+
+There are currently 2 ways of storing data (in fragment 7): SD CARD and EMAIL. These methods correspond to the 2 output files are created in external storage: `local_forms.csv` and `single_record.csv`.  
+
+The SD CARD option will append a line that contains all the entered values to `local_forms.csv`. The purpose of this is to be able to save local records when no network is available to upload data. When data is available, this file can be attached to an email and all locally stored records will be uploaded.  
+
+The EMAIL option will create `single_record.csv` that contains only the data entered during the active session (no previously saved data). This file and any image that were taken during the session are sent as attachments to the email app.  
+
+#6. References
+
+The best general resource for everything is: [http://developer.android.com/guide/index.html](http://developer.android.com/guide/index.html). Most concepts can be found in the folding menu. This is the best place to start.
+
+For specific issues (ie How do I pass variables between fragments?), a well-constructed Google search should find several others asking the same question in forums like Stack Overflow. Current forum contributions (2013-5) are typically more useful since the Android platform is pretty dynamic, but this is not always the case.
+
